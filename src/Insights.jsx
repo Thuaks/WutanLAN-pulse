@@ -18,10 +18,17 @@ export default function Insights({ customers, payments }) {
         <p>Customers ranked by churn risk, with the factors behind each score and a recommended next step.</p>
         <div className="dash-grid insights">
           <section className="panel">
-            <h2>Today in plain English</h2>
-            <p>You have collected {ksh(collected)} in this session. Customers overdue: {owing.length}, owing {ksh(owed)} in total.</p>
-            <p>{slow.length ? `${slow.join(', ')} is slow and needs a visit.` : 'All routers are healthy.'}</p>
-            <p>Customers at high risk of leaving: {high}.</p>
+            <h2>Daily summary</h2>
+            <dl>
+              <dt>Collections</dt>
+              <dd>{ksh(collected)} received this session.</dd>
+              <dt>Outstanding balances</dt>
+              <dd>{ksh(owed)} across {owing.length} {owing.length === 1 ? 'account' : 'accounts'}.</dd>
+              <dt>Network status</dt>
+              <dd>{slow.length ? `Reduced speed at ${slow.join(', ')}. A site check is recommended.` : 'All routers are operating normally.'}</dd>
+              <dt>Customer retention</dt>
+              <dd>{high} {high === 1 ? 'customer is' : 'customers are'} recommended for priority follow-up.</dd>
+            </dl>
           </section>
           <section className="panel">
             <h2>Customers by risk</h2>
