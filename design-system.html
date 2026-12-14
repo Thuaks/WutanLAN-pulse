@@ -10,8 +10,8 @@
 <meta property="og:type" content="website">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Source+Sans+3:wght@400;600&family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--ink:#14213d;--muted:#4d5a78;--blue:#2447d8;--blue-soft:#dfe6fb;--bg:#f3f6fb;--card:#fff;--amber:#f2a93b;--line:#d5ddee;--shadow:0 12px 32px -18px rgba(36,71,216,.35)}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--ink:#eaf0ff;--muted:#a9b6d6;--blue:#8ea4ff;--blue-soft:#223163;--bg:#0f1830;--card:#17223f;--line:#2b3963;--shadow:0 12px 32px -18px rgba(0,8,40,.8)}}
+:root{color-scheme:light;--ink:#14213d;--muted:#4d5a78;--blue:#2447d8;--blue-soft:#dfe6fb;--bg:#f3f6fb;--card:#fff;--copper:#9a5b3d;--line:#d5ddee;--shadow:0 12px 32px -18px rgba(36,71,216,.35)}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--ink:#eaf0ff;--muted:#a9b6d6;--blue:#8ea4ff;--copper:#d99a75;--blue-soft:#223163;--bg:#0f1830;--card:#17223f;--line:#2b3963;--shadow:0 12px 32px -18px rgba(0,8,40,.8)}}
 *{box-sizing:border-box;margin:0}
 body{background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 "Source Sans 3",system-ui,sans-serif}
 main{max-width:56rem;margin:auto;padding:2.5rem 1.25rem;display:grid;gap:2.5rem}
@@ -21,20 +21,20 @@ h1{font-size:clamp(2.25rem,8vw,3.75rem);font-weight:700}
 h2{font-size:1.5rem;margin-bottom:1rem}
 header p{max-width:34rem;color:var(--muted);margin:.75rem 0 1.25rem}
 .row{display:flex;flex-wrap:wrap;gap:.75rem}
-button{display:inline-flex;align-items:center;gap:.5rem;white-space:nowrap;min-height:2.75rem;padding:0 1.25rem;border-radius:.625rem;border:1.5px solid var(--blue);font:600 1rem "Source Sans 3",system-ui,sans-serif;cursor:pointer;background:var(--blue);color:var(--card);transition:transform .2s ease,box-shadow .2s ease}
+button{display:inline-flex;align-items:center;gap:.5rem;white-space:nowrap;min-height:2.75rem;padding:0 1.25rem;border-radius:.625rem;border:1.5px solid var(--copper);font:600 1rem "Source Sans 3",system-ui,sans-serif;cursor:pointer;background:var(--copper);color:var(--card);transition:transform .2s ease,box-shadow .2s ease}
 button:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
-button.ghost{background:transparent;color:var(--blue)}
-:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+button.ghost{background:transparent;color:var(--copper)}
+:focus-visible{outline:3px solid var(--copper);outline-offset:3px}
 .panel{background:var(--card);border-radius:1rem;padding:1.25rem;box-shadow:var(--shadow)}
 .net{list-style:none;padding:0;display:grid}
 .net li{position:relative;padding:0 0 1.5rem 2.25rem}
 .net li:last-child{padding-bottom:0}
 .net li::before{content:"";position:absolute;left:0;top:.3rem;width:1rem;height:1rem;border-radius:50%;background:var(--blue);z-index:1}
 .net li:not(:last-child)::after{content:"";position:absolute;left:.4rem;top:1.2rem;bottom:-.3rem;width:.2rem;background:linear-gradient(var(--blue-soft),var(--blue),var(--blue-soft));background-size:100% 200%;animation:flow 2.4s linear infinite}
-.net li.warn::before{background:var(--amber);animation:beat 1.8s ease-in-out infinite}
+.net li.warn::before{background:var(--copper);animation:beat 1.8s ease-in-out infinite}
 .net b{display:block}.net span{color:var(--muted)}
 @keyframes flow{to{background-position:0 200%}}
-@keyframes beat{50%{box-shadow:0 0 0 .45rem rgba(242,169,59,.25)}}
+@keyframes beat{50%{box-shadow:0 0 0 .45rem rgba(154,91,61,.3)}}
 .swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));gap:.75rem}
 .sw{border-radius:.75rem;padding:3rem .75rem .75rem;border:1px solid var(--line);font:500 .9rem "Source Code Pro",monospace;font-feature-settings:"zero"}
 .sw b{display:block;font:600 1rem "Source Sans 3",sans-serif}
@@ -63,7 +63,7 @@ button.ghost{background:transparent;color:var(--blue)}
 <div class="sw" style="background:#2447d8;color:#fff"><b>Cobalt</b>#2447D8</div>
 <div class="sw" style="background:#dfe6fb;color:#14213d"><b>Cobalt soft</b>#DFE6FB</div>
 <div class="sw" style="background:#f3f6fb;color:#14213d"><b>Mist</b>#F3F6FB</div>
-<div class="sw" style="background:#f2a93b;color:#14213d"><b>Amber, alerts</b>#F2A93B</div>
+<div class="sw" style="background:#9a5b3d;color:#fff"><b>Copper, actions and alerts</b>#9A5B3D</div>
 </div>
 </section>
 <section class="panel">
