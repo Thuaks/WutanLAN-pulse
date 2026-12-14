@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import DemoNav from './DemoNav.jsx'
 
 const routers = [
   { id: 'tower', name: 'Main tower, Ruiru', ip: '10.0.0.1', users: 214, mbps: 340 },
@@ -30,10 +31,7 @@ export default function Dashboard() {
 
   return (
     <>
-      <nav className="wrap">
-        <strong>WutangLAN Pulse</strong>
-        <a href="#home">Back to home</a>
-      </nav>
+      <DemoNav current="#demo" />
       <main className="wrap dash">
         <div className="dash-head">
           <div>

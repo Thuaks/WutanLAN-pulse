@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import Dashboard from './Dashboard.jsx'
+import Billing from './Billing.jsx'
 
 const stops = [
   ['Main tower, Ruiru', 'Online, 214 customers connected'],
@@ -15,11 +16,12 @@ const features = [
 export default function App() {
   const [hash, setHash] = useState(window.location.hash)
   useEffect(() => {
-    const update = () => { setHash(window.location.hash); if (window.location.hash === '#demo') window.scrollTo(0, 0) }
+    const update = () => { setHash(window.location.hash); if (['#demo', '#billing', '#home'].includes(window.location.hash)) window.scrollTo(0, 0) }
     window.addEventListener('hashchange', update)
     return () => window.removeEventListener('hashchange', update)
   }, [])
   if (hash === '#demo') return <Dashboard />
+  if (hash === '#billing') return <Billing />
   return (
     <>
       <nav className="wrap">
