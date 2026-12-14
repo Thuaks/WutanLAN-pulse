@@ -60,3 +60,15 @@ svg{display:block;width:100%;height:auto;margin-block:.75rem}
 .tag.off{color:var(--copper)}
 .arrive{animation:arrive .4s ease-out}
 @keyframes arrive{from{opacity:0;transform:translateY(-.5rem)}}
+:root{--ok:#18794e;--danger:#c62828;--warn:#a86412}
+@media(prefers-color-scheme:dark){:root{--ok:#5fd39a;--danger:#ff8a80;--warn:#f2b84b}}
+.net li.warn::before{background:var(--warn)}
+.net li.warn span{color:var(--warn);font-weight:600}
+@keyframes beat{50%{box-shadow:0 0 0 .45rem rgba(168,100,18,.28)}}
+.trace.warn{stroke:var(--warn)}
+.btn.pay{background:var(--ok)}
+.btn.quiet{background:transparent;color:var(--blue);box-shadow:inset 0 0 0 1.5px var(--blue)}
+.tag{color:var(--ok);padding:.125rem .625rem;border-radius:1rem;background:color-mix(in srgb,currentColor 12%,transparent)}
+.tag.off{color:var(--danger)}
+.due{color:var(--danger)}
+.arrive{border-left:4px solid var(--ok)}

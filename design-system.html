@@ -39,6 +39,11 @@ button.ghost{background:transparent;color:var(--copper)}
 .sw{border-radius:.75rem;padding:3rem .75rem .75rem;border:1px solid var(--line);font:500 .9rem "Source Code Pro",monospace;font-feature-settings:"zero"}
 .sw b{display:block;font:600 1rem "Source Sans 3",sans-serif}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+:root{--ok:#18794e;--danger:#c62828;--warn:#a86412}
+@media(prefers-color-scheme:dark){:root{--ok:#5fd39a;--danger:#ff8a80;--warn:#f2b84b}}
+.net li.warn::before{background:var(--warn)}
+.net li.warn span{color:var(--warn);font-weight:600}
+@keyframes beat{50%{box-shadow:0 0 0 .45rem rgba(168,100,18,.28)}}
 </style>
 </head>
 <body>
@@ -63,7 +68,10 @@ button.ghost{background:transparent;color:var(--copper)}
 <div class="sw" style="background:#2447d8;color:#fff"><b>Cobalt</b>#2447D8</div>
 <div class="sw" style="background:#dfe6fb;color:#14213d"><b>Cobalt soft</b>#DFE6FB</div>
 <div class="sw" style="background:#f3f6fb;color:#14213d"><b>Mist</b>#F3F6FB</div>
-<div class="sw" style="background:#9a5b3d;color:#fff"><b>Copper, actions and alerts</b>#9A5B3D</div>
+<div class="sw" style="background:#9a5b3d;color:#fff"><b>Copper, main action</b>#9A5B3D</div>
+<div class="sw" style="background:#18794e;color:#fff"><b>Green, paid and active</b>#18794E</div>
+<div class="sw" style="background:#c62828;color:#fff"><b>Red, debt</b>#C62828</div>
+<div class="sw" style="background:#a86412;color:#fff"><b>Amber, warnings</b>#A86412</div>
 </div>
 </section>
 <section class="panel">

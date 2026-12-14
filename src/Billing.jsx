@@ -35,9 +35,9 @@ export default function Billing() {
         <div className="dash-head">
           <div>
             <h1>Customers and billing</h1>
-            <p>{overdue.length} overdue. {ksh(collected)} collected in this session.</p>
+            <p><b className={overdue.length ? 'due' : undefined}>{overdue.length} overdue.</b> {ksh(collected)} collected in this session.</p>
           </div>
-          <button className="btn" onClick={overdue.length ? receive : reset}>
+          <button className={overdue.length ? 'btn pay' : 'btn quiet'} onClick={overdue.length ? receive : reset}>
             {overdue.length ? 'Simulate M-Pesa payment' : 'Reset demo'}
           </button>
         </div>

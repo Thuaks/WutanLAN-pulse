@@ -38,7 +38,7 @@ export default function Dashboard() {
             <h1>Network heartbeat</h1>
             <p>{users} customers connected. {slow} router needs attention.</p>
           </div>
-          <button className="btn" onClick={() => setLive(!live)}>{live ? 'Pause updates' : 'Resume updates'}</button>
+          <button className="btn quiet" onClick={() => setLive(!live)}>{live ? 'Pause updates' : 'Resume updates'}</button>
         </div>
         <div className="dash-grid">
           <ul className="net">
