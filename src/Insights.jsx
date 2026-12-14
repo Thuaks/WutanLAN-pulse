@@ -15,7 +15,7 @@ export default function Insights({ customers, payments }) {
       <DemoNav current="#insights" />
       <main className="wrap dash">
         <h1>Churn radar</h1>
-        <p>Who might leave, why, and what to do next.</p>
+        <p>Customers ranked by churn risk, with the factors behind each score and a recommended next step.</p>
         <div className="dash-grid insights">
           <section className="panel">
             <h2>Today in plain English</h2>
