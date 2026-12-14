@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import DemoNav from './DemoNav.jsx'
 
-const routers = [
+export const routers = [
   { id: 'tower', name: 'Main tower, Ruiru', ip: '10.0.0.1', users: 214, mbps: 340 },
   { id: 'estate', name: 'Estate router', ip: '10.0.10.1', users: 86, mbps: 120 },
   { id: 'market', name: 'Market hotspot', ip: '10.0.20.1', users: 41, mbps: 18, slow: true },

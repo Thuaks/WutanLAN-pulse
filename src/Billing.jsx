@@ -1,19 +1,9 @@
-import { useState } from 'react'
 import DemoNav from './DemoNav.jsx'
+import { start, ksh } from './data.js'
 
-const start = [
-  { id: 'WL-1001', name: 'Amina Hassan', plan: 'Home 10 Mbps', due: 2000, active: false },
-  { id: 'WL-1002', name: 'Brian Otieno', plan: 'Home 20 Mbps', due: 3000, active: false },
-  { id: 'WL-1003', name: 'Grace Wanjiru', plan: 'Office 40 Mbps', due: 5500, active: false },
-  { id: 'WL-1004', name: 'Kevin Mutua', plan: 'Home 10 Mbps', due: 0, active: true },
-  { id: 'WL-1005', name: 'Mercy Chebet', plan: 'Home 20 Mbps', due: 0, active: true },
-]
-const ksh = (n) => `KES ${n.toLocaleString('en-KE')}`
 const code = () => 'SIM' + Math.random().toString(36).slice(2, 9).toUpperCase()
 
-export default function Billing() {
-  const [customers, setCustomers] = useState(start)
-  const [payments, setPayments] = useState([])
+export default function Billing({ customers, setCustomers, payments, setPayments }) {
   const overdue = customers.filter((c) => c.due > 0)
   const collected = payments.reduce((sum, p) => sum + p.amount, 0)
 

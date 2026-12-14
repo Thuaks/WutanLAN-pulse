@@ -1,6 +1,10 @@
 import { useEffect, useState } from 'react'
 import Dashboard from './Dashboard.jsx'
 import Billing from './Billing.jsx'
+import Insights from './Insights.jsx'
+import { start } from './data.js'
+import Me from './Me.jsx'
+import Logo from './Logo.jsx'
 
 const stops = [
   ['Main tower, Ruiru', 'Online, 214 customers connected'],
@@ -15,17 +19,22 @@ const features = [
 ]
 export default function App() {
   const [hash, setHash] = useState(window.location.hash)
+  const [customers, setCustomers] = useState(start)
+  const [payments, setPayments] = useState([])
+  const shared = { customers, setCustomers, payments, setPayments }
   useEffect(() => {
-    const update = () => { setHash(window.location.hash); if (['#demo', '#billing', '#home'].includes(window.location.hash)) window.scrollTo(0, 0) }
+    const update = () => { setHash(window.location.hash); if (['#demo', '#billing', '#insights', '#me', '#home'].includes(window.location.hash)) window.scrollTo(0, 0) }
     window.addEventListener('hashchange', update)
     return () => window.removeEventListener('hashchange', update)
   }, [])
   if (hash === '#demo') return <Dashboard />
-  if (hash === '#billing') return <Billing />
+  if (hash === '#billing') return <Billing {...shared} />
+  if (hash === '#insights') return <Insights {...shared} />
+  if (hash === '#me') return <Me {...shared} />
   return (
     <>
       <nav className="wrap">
-        <strong>WutangLAN Pulse</strong>
+        <Logo />
         <a href="#features">Features</a>
       </nav>
       <main className="wrap">
@@ -42,7 +51,7 @@ export default function App() {
           </ul>
         </header>
         <section id="features">
-          <h2>What Pulse will do</h2>
+          <h2>What Pulse does</h2>
           <div className="features">
             {features.map(([title, text]) => (
               <article key={title}><h3>{title}</h3><p>{text}</p></article>
