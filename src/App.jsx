@@ -1,3 +1,6 @@
+import { useEffect, useState } from 'react'
+import Dashboard from './Dashboard.jsx'
+
 const stops = [
   ['Main tower, Ruiru', 'Online, 214 customers connected'],
   ['Estate router', 'Online, 86 customers connected'],
@@ -10,6 +13,13 @@ const features = [
   ['A page for your customers', 'They check their package, pay and report a fault from a phone.'],
 ]
 export default function App() {
+  const [hash, setHash] = useState(window.location.hash)
+  useEffect(() => {
+    const update = () => { setHash(window.location.hash); if (window.location.hash === '#demo') window.scrollTo(0, 0) }
+    window.addEventListener('hashchange', update)
+    return () => window.removeEventListener('hashchange', update)
+  }, [])
+  if (hash === '#demo') return <Dashboard />
   return (
     <>
       <nav className="wrap">
@@ -21,7 +31,7 @@ export default function App() {
           <div>
             <h1>See your network breathe</h1>
             <p>Routers, customers and payments in one place, so you spot trouble before the phone rings.</p>
-            <a className="btn" href="#features">See what it does</a>
+            <a className="btn" href="#demo">Open the demo</a>
           </div>
           <ul className="net" aria-label="Sample network status">
             {stops.map(([name, status, kind]) => (

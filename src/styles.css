@@ -31,3 +31,22 @@ p,span,footer{color:var(--muted)}
 article{background:var(--card);border-radius:1rem;padding:1.25rem;box-shadow:var(--shadow)}
 footer{padding-block:4rem 2.5rem}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+.btn{border:0;font-family:inherit;font-size:1rem;cursor:pointer;justify-content:center}
+.dash{padding-block:1.5rem}
+.dash h1{font-size:clamp(2rem,5vw,2.75rem)}
+.dash-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1.25rem;margin-bottom:1.25rem}
+.dash-grid{display:grid;gap:1.25rem;align-items:start}
+.dash-grid>*{min-width:0}
+@media(min-width:52rem){.dash-grid{grid-template-columns:1fr 1.2fr}}
+.dash .net li{padding-bottom:.75rem}
+.dash .net li::before{top:1.1rem}
+.dash .net li:not(:last-child)::after{top:2.1rem;bottom:-1.1rem}
+.node{width:100%;text-align:left;font:inherit;color:inherit;background:none;border:2px solid transparent;border-radius:.625rem;padding:.5rem .75rem;cursor:pointer}
+.node[aria-pressed=true]{border-color:var(--blue);background:var(--bg)}
+.panel{background:var(--card);border-radius:1rem;padding:1.5rem;box-shadow:var(--shadow)}
+.panel h2{margin-bottom:.25rem}
+.ip{font-family:"Source Code Pro",monospace;font-variant-numeric:slashed-zero}
+.big{font:700 3rem "Bricolage Grotesque",system-ui,sans-serif;color:var(--ink)}
+svg{display:block;width:100%;height:auto;margin-block:.75rem}
+.trace{fill:none;stroke:var(--blue);stroke-width:3;stroke-linejoin:round}
+.trace.warn{stroke:var(--copper)}
