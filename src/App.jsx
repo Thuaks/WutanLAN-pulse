@@ -3,6 +3,7 @@ import Dashboard from './Dashboard.jsx'
 import Billing from './Billing.jsx'
 import Insights from './Insights.jsx'
 import { start } from './data.js'
+import { useStored } from './useStored.js'
 import Me from './Me.jsx'
 import Logo from './Logo.jsx'
 
@@ -19,8 +20,8 @@ const features = [
 ]
 export default function App() {
   const [hash, setHash] = useState(window.location.hash)
-  const [customers, setCustomers] = useState(start)
-  const [payments, setPayments] = useState([])
+  const [customers, setCustomers] = useStored('pulse-customers', start)
+  const [payments, setPayments] = useStored('pulse-payments', [])
   const shared = { customers, setCustomers, payments, setPayments }
   useEffect(() => {
     const update = () => { setHash(window.location.hash); if (['#demo', '#billing', '#insights', '#me', '#home'].includes(window.location.hash)) window.scrollTo(0, 0) }

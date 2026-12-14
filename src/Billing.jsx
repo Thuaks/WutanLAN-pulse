@@ -31,6 +31,7 @@ export default function Billing({ customers, setCustomers, payments, setPayments
             {overdue.length ? 'Simulate M-Pesa payment' : 'Reset demo'}
           </button>
         </div>
+        <button className="link" onClick={reset}>Reset demo data</button>
         <div className="dash-grid">
           <section className="panel">
             <h2>Customers</h2>
