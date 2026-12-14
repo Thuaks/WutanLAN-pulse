@@ -12,10 +12,10 @@ const stops = [
   ['Market hotspot', 'Slow for 6 minutes, check the power supply', 'warn'],
 ]
 const features = [
-  ['Payments that match themselves', 'A mobile money payment finds its invoice and switches the customer back on.'],
-  ['Churn radar', 'See who is likely to leave, why, and what to do about it.'],
-  ['Today in plain English', 'Revenue, outages and overdue accounts in a short daily summary.'],
-  ['A page for your customers', 'They check their package, pay and report a fault from a phone.'],
+  ['Payments that match themselves', 'A mobile money payment finds its invoice and switches the customer back on.', '#billing', 'pay', 'M4 7h16v11H4zM4 11h16'],
+  ['Churn radar', 'See who is likely to leave, why, and what to do about it.', '#insights', 'risk', 'M12 3a9 9 0 1 0 9 9M12 8a4 4 0 1 0 4 4M12 12l7-7'],
+  ['Today in plain English', 'Revenue, outages and overdue accounts in a short daily summary.', '#insights', 'sum', 'M5 6h14M5 12h14M5 18h9'],
+  ['A page for your customers', 'They check their package, pay and report a fault from a phone.', '#me', 'me', 'M8 3h8v18H8zM11 18h2'],
 ]
 export default function App() {
   const [hash, setHash] = useState(window.location.hash)
@@ -53,8 +53,12 @@ export default function App() {
         <section id="features">
           <h2>What Pulse does</h2>
           <div className="features">
-            {features.map(([title, text]) => (
-              <article key={title}><h3>{title}</h3><p>{text}</p></article>
+            {features.map(([title, text, href, kind, icon]) => (
+              <a key={title} href={href} className={`card ${kind}`}>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d={icon} /></svg>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </a>
             ))}
           </div>
         </section>
